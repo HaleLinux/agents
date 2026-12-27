@@ -4,7 +4,7 @@ Where the project stands, for whoever takes it up next. **Whoever changes the st
 no longer true, do not add a diary. What belongs here and what does not: [Keeping this page](#keeping-this-page). History is in the commits
 and in the [releases](https://github.com/Hale-Linux/image/releases).
 
-*Last change: 25 December 2026*
+*Last change: 27 December 2026*
 
 ## Now
 
@@ -16,7 +16,7 @@ and in the [releases](https://github.com/Hale-Linux/image/releases).
 | Base | Fedora bootc 45, Plasma 6.8 |
 | Memo | 5.3.1 |
 | Tags | every repository but `agents` and the website has version tags, the first is `v0.2.1`; tags such as `0.2` in `image` are the numbers of Hale itself |
-| Waiting for a tag | `release/newest.sh --main release/versions.txt` in a clone of `image` lists it |
+| Waiting for a tag | `release/newest.sh --main release/versions.txt` in a clone of `image` lists it. `memo-package`: the changes fitted to Memo 5.3.2, and Claude subscriptions without Claude Code. **Memo 5.3.2 waits for this tag** ([issue 4](https://github.com/Hale-Linux/image/issues/4)) |
 | Medium | the large one of **0.2.3** is on the [website](https://hale.memocpp.com/#get). That of 0.2.1 stays in the storage, because [every release is tried with it](docs/iso.md#6-give-it-to-people) |
 
 ## Branches
@@ -55,7 +55,7 @@ strip and the sheets* and *look.json* in the README of `design`.
 1. `main` has to go into `wip`. On 25 December there were conflicts in `core` (`CONTRACTS.md`, `internal/worldtest/worldtest.go`), `desktop`
    (`Makefile`) and `center` (`src/app/jobs.rs`), none in `design`. `git merge-tree --write-tree --name-only origin/main origin/wip` shows
    them without changing anything. In `memo-package` the patches have to move as well: `main` has written its series anew.
-   [How](#to-take-it-up). Whether the tests pass afterwards was not tried.
+   [How](#to-take-it-up). Not tried, neither the tests afterwards nor these four on Memo 5.3.2, where `main` needs 18 patches and not 50.
 2. `image` knows nothing of it yet. The program `qml` of Qt draws the widgets, and no list in `image/packages/` names it. `hale-widgets`
    looks for it as `/usr/libexec/hale-qml`, `/usr/bin/qml-qt6` and `/usr/bin/qml6` (`cmd/hale-widgets/box.go`). It also needs `pactl`; look
    whether the image has it.
@@ -95,7 +95,7 @@ Tests read their neighbours, and `core` leaves its comparison with `design` out 
 The heaviest first. Each point ends with what has to be true before it is deleted here.
 
 1. **`wip`.** *Done when it is finished and released, or dropped. The owner decides which.*
-2. **Never tested:** a real computer; *Send* with a real phone; a sign-in to a real account up to its end; an installation beside a real
+2. **Never tested:** a real computer; *Send* with a real phone; a sign-in to a real account up to its end, also Claude's through CLIProxyAPI; an installation beside a real
    Windows (only beside a disk that looks like one, `tooling/vm/windows-disk.sh`). There was no independent security review, and
    `hale-guard` only watches: its mode is `watch`. *Done, one by one, when somebody did it and wrote down on what.*
 3. **Memo's own way of updating** is built in and does nothing, because Memo comes with the image. *Done when the owner has said whether it
@@ -122,12 +122,13 @@ The heaviest first. Each point ends with what has to be true before it is delete
    * What another person of the same computer fetches or goes back to is not in the events of this session, so the message keeps its old number.
    * After a crash of `hale-session` it stands there without its button, and after a restart of `plasmashell` it is gone. Nothing renews it.
    * A click opens a second Hale Center when one is open.
-
    *Done, one by one, with a test in `update_test.go`.*
+
+9. **`claude-subscription` in `hale`** has the documents for the next version. *Done when that is out and the branch is on `main`.*
 
 ## Only the owner can do
 
-* Give the word for tags, images and media.
+* Give the word for tags, images and media. Now: the next tag of `memo-package`, see *Waiting for a tag* above.
 * Keep the signing key, the keys of the storage and the accounts; change the settings of the organisation.
 * Decide about Memo's own repository.
 

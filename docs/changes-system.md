@@ -42,7 +42,7 @@ The example is `power_profile` of the tool `sys_kde_control`. All files are in `
    program that is new to the tests gets a function in `programs` (otherwise: `unexpected program: …`), and what the action changes goes into
    `state()`, or the test of taking it back compares nothing. Add the request to `TestWhoRunsWhat`, too, and its program to `asPerson` there
    when it runs as the person: no test notices that it is missing.
-6. **Memo's side** is a patch: [memo.md](memo.md#make-change-or-drop-a-patch). `memo-package/patches/0035-*.patch` shows its three places:
+6. **Memo's side** is a patch: [memo.md](memo.md#make-change-or-drop-a-patch). `memo-package/patches/0003-*.patch` shows its three places:
    * `internal/agent/tools_os.go`: the entry in `osToolSpecs` gets the action in `enum`, its arguments, and a phrase in the description.
    * `internal/agent/compact_tools.go`: the line of the group in `osToolGroups` names it in a word or two. A model with a small window sees
      only this line until it loads the tool.

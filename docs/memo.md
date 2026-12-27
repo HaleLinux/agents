@@ -54,27 +54,28 @@ when Memo takes more than 240 MB.
 
 ## The patches
 
-`patches/` holds 50 files made by `git format-patch`, in order, on top of the commit in `patches/BASE`: Memo's tag `v5.3.1`. The message of
-a patch says why Hale needs it. Read it first: `sed '/^---$/q' patches/0022-*.patch`
+`patches/` holds 18 files made by `git format-patch`, in order, on top of the commit in `patches/BASE`: Memo's tag `v5.3.2`. The message of
+a patch says why Hale needs it. Read it first: `sed '/^---$/q' patches/0014-*.patch`
 
 `patches/tests/` holds what the same changes do to Memo's own tests, with the same titles and with numbers of their own. Nobody needs them
 to build Memo, so a test that no longer fits cannot stop a release. `go.mod` and Memo's documents stay as Memo has them. Only documents
 below `internal/` may be changed: they are built into the program.
 
+There were 50 up to Memo 5.3.1. Memo 5.3.2 has the first 33 of them itself: the tools for the computer and the rules of Hale, one Memo per
+person with its own address and key, its window, no update and no counting of its own, light at rest, the set-up while installing. They are
+Memo's own code now, so look there and not here, and see that a new Memo keeps them.
+
 | Patches | What they do | Without them |
 |---|---|---|
-| 0001, 0002, 0015, 0017, 0020, 0031, 0032 | tools for the computer, the rules of Hale | Memo tries `sudo` and `dnf`, or only explains |
-| 0003, 0006, 0033, 0040 | steps and live activity for the desktop | the desktop cannot show what Memo does or that it waits |
-| 0004, 0005, 0018 | no update, removal or counting of its own | offers that cannot work in `/usr`, a switch for telemetry |
-| 0007, 0011, 0012, 0021 to 0026 | one Memo per person, with its own address and key | others, sandboxed apps and web pages reach it |
-| 0010, 0013, 0016 | its window in the system, reminders while it is closed | several windows, a tray icon, lost reminders |
-| 0008, 0028, 0029, 0041, 0050 | set-up while installing, the welcome | what was chosen in the installer is lost |
-| 0009, 0014, 0019, 0038, 0039 | light at rest; the engine for local models comes by itself | more memory all the time, no engine |
-| 0027, 0034, 0036, 0048, 0049 | subscriptions; Claude only through Claude Code, after a yes | no sign-in page from a service without a display |
-| 0030, 0042 to 0045, 0047 | other assistants: tools through MCP, answers in chats, confined | none of that |
-| 0046 | only the company that was chosen answers | when a model fails, another company may get the chat |
-| 0035, 0037 | a design by talking or from a picture; up to 4 pictures in a message | the design cannot be changed by asking for it |
-| `tests/` | Memo's tests; since `tests/0044` none reaches the real desktop | tests that depend on the computer |
+| 0001 | the words of the window that only a system needs, in a file of their own | every new Memo collides with them |
+| 0002, 0004, 0017 | the sign-in page: it opens, says what it waits for, and can be given up | no sign-in page from a service without a display |
+| 0003, 0005 | a design by talking or from a picture; up to 4 pictures in a message | the design cannot be changed by asking for it |
+| 0006, 0007 | the engine for local models comes by itself | no engine |
+| 0008 | the live activity names a change of the design | the desktop cannot show what Memo asks for |
+| 0009, 0018 | the welcome; a choice from an older medium | what was chosen in the installer is lost |
+| 0010 to 0013, 0015, 0016 | other assistants: answers in chats, confined, their models by name | none of that |
+| 0014 | only the company that was chosen answers | when a model fails, another company may get the chat |
+| `tests/` | Memo's tests; since `tests/0009` none reaches the real desktop | tests that depend on the computer |
 
 What must not change Memo on other systems depends on one of two questions, so the same source still makes the ordinary Memo:
 
@@ -155,8 +156,7 @@ rebase is finished. In the clone:
 * Above `=======` is the new Memo with the patches before this one, below it is Hale's patch. Do not take one side whole. Write the lines so
   that both Memo's change and the reason of the patch hold. When Memo has moved the code, take the change to its new place.
 * Memo does by now what the patch did: `git rebase --skip`, and tell the owner.
-* Expect most of the work in `internal/app/app.go` (12 patches), `main.go` (8), `internal/app/chat.go` and `internal/webserver/server.go`
-  (7 each).
+* Expect most of the work in `internal/app/app.go` (6 patches) and `internal/app/subs.go` (5).
 
 ### 4. Write them and read them
 
@@ -221,7 +221,7 @@ over the newest tag. `BASE` stands for the commit in `patches/BASE`.
 
 | Task | In the clone |
 |---|---|
-| find the commit of a patch | `git log --oneline --reverse BASE..main`: line 33 is patch 0033; after the last one come those for the tests |
+| find the commit of a patch | `git log --oneline --reverse BASE..main`: line 14 is patch 0014; after the last one come those for the tests |
 | make a new one | change, test, `git commit`, the tests with it: `make patches` takes the two apart |
 | change one | change, `git add`, `git commit --fixup=COMMIT`, `GIT_SEQUENCE_EDITOR=: git rebase -i --autosquash BASE`. What belongs to a test goes to the commit for the tests |
 | drop one | `git rebase --onto COMMIT^ COMMIT main`, and the same with its commit for the tests |
@@ -281,8 +281,10 @@ sign in, as they are now (which ones are offered, in which order and with which 
 
 * **ChatGPT**: through CLIProxyAPI, an independent program that comes with Memo and is not made by OpenAI. What is used counts against the
   Codex limits of the plan. While installing with a second device, or later in Memo's window.
-* **Claude**: through Claude Code, Anthropic's own program. It is fetched, and its sign-in opened, only after the person has pressed the
-  button that names it. Not while installing.
+* **Claude**: through CLIProxyAPI too, which is not made by Anthropic either. In Memo's window, not while installing. Nothing is fetched for
+  it: Claude Code is an assistant of its own for whoever wants it, and no condition for the subscription. The owner decided so on
+  27 December 2026; up to 0.2.3 the subscription worked only through Claude Code. Anthropic's
+  [terms](https://code.claude.com/docs/en/legal-and-compliance) speak against such a use, which the owner knows.
 * Memo's settings offer more: a Google account (Antigravity) through CLIProxyAPI, other providers, an address of one's own.
 
 **`data/setup.json`** holds all of this. Memo's set-up and its welcome read it in the image, so a change arrives with an update. The
