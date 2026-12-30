@@ -14,10 +14,10 @@ A small system on a USB stick that puts Hale on a disk. It is needed once per co
 
 ## Where this stands
 
-25 December 2026:
+30 December 2026:
 
-* **The website offers the large medium of 0.2.5.** It was tried without internet: in Turkish with Secure Boot, and in English with an old BIOS.
-  Not tried with it: an installation with internet, through its pages, on an encrypted disk, and beside another system.
+* **The website offers the large medium of 1.0.0.** Tried with it: Turkish with Secure Boot, and an encrypted disk. Tried with the build
+  before it, which had the same installer: Turkish through its pages, and English with an old BIOS. Not tried: beside another system.
 * It lies in a storage of the owner, at `https://haledata.memocpp.com/`; the owner joined that name to it on 25 December. The storage also has
   an address of the kind `*.r2.dev`. **Do not hand that one out:** lines in Turkey cut it often (8 of 12 connections that morning).
   `hale.memocpp.com` is the website: do not use it for files.
@@ -275,11 +275,11 @@ Only with the owner's word, and by the owner where keys are needed.
    goes into a git repository or a GitHub release.
 2. Fetch it from the public address and compare the sum, before anybody is told. Do not ask for the name before the file is there: Cloudflare
    remembers its 404 for some minutes.
-   `curl -fL -o check.iso https://haledata.memocpp.com/hale-0.2.5.iso && sha256sum check.iso`
+   `curl -fL -o check.iso https://haledata.memocpp.com/hale-1.0.0.iso && sha256sum check.iso`
 3. The website: `release.go` in the repository `halelinux.github.io`. All pages take it from there.
 
-       Version:  "0.2.5",                                      // shown until GitHub has named the newest one; Stage stays "beta" until the owner says otherwise
-       Download: "https://haledata.memocpp.com/hale-0.2.5.iso", // the button Download Hale appears as soon as this is not empty
+       Version:  "1.0.0",                                      // shown until GitHub has named the newest one; Stage stays "beta" until the owner says otherwise
+       Download: "https://haledata.memocpp.com/hale-1.0.0.iso", // the button Download Hale appears as soon as this is not empty
        Size:     words{"2,01 GB", "2.01 GB"},                  // Turkish and English; a GB is 1,000,000,000 bytes
        Sum:      "64 hexadecimal digits",
 

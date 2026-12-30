@@ -10,20 +10,35 @@ and in the [releases](https://github.com/HaleLinux/image/releases).
 
 | | |
 |---|---|
-| Version | **0.2.5 beta**, out since 30 December 2026, made of [versions.txt](https://github.com/HaleLinux/image/blob/main/release/versions.txt) |
+| Version | **1.0.0 beta**, out since 30 December 2026, made of [versions.txt](https://github.com/HaleLinux/image/blob/main/release/versions.txt) |
 | Channel | `ghcr.io/halelinux/hale:45` for every computer; `hale:test` for nobody, the last trial |
-| How it gets out | through the release line in `image`; nothing in it runs by a timer: **a tag becomes a release when somebody starts *Clock***. 0.2.5 did not come through it but by hand with *Publish*, because the line starts from a published Hale; **it has not run in `HaleLinux` yet** |
+| How it gets out | through the release line in `image`; nothing in it runs by a timer: **a tag becomes a release when somebody starts *Clock***. 0.2.5 and 1.0.0 did not come through it but by hand with *Publish*; **it has not run in `HaleLinux` yet** |
 | Base | Fedora bootc 45, Plasma 6.8 |
 | Memo | 5.3.2 |
-| Tags | every repository but `agents` and the website has version tags, the first is `v0.2.1`; tags such as `0.2` in `image` are the numbers of Hale itself |
-| Waiting for a tag | `release/newest.sh --main release/versions.txt` in a clone of `image` lists it. Now nothing but what is in `image` itself |
-| Medium | the large one of **0.2.5** is on the [website](https://halelinux.github.io/#get). It has to stay in the storage, because [every release is tried with it](docs/iso.md#6-give-it-to-people) |
+| Tags | every repository but `agents`, `hale` and the website has version tags; tags such as `0.2` in `image` are the numbers of Hale itself |
+| Waiting for a tag | `release/newest.sh --main release/versions.txt` in a clone of `image` lists it. Now only a line of a test in `tooling` |
+| Medium | the large one of **1.0.0** is on the [website](https://halelinux.github.io/#get). That of 0.2.5 has to stay in the storage, because [every release is tried with it](docs/iso.md#6-give-it-to-people) |
 
 **Moved on 30 December 2026** from the organisation `Hale-Linux`, which GitHub shows to nobody outside any more, to `HaleLinux`. **Hale up to
 0.2.4 looks at the old address and gets no update** until its person runs `sudo bootc switch ghcr.io/halelinux/hale:45`
 ([for people](https://github.com/HaleLinux/hale/blob/main/docs/updates.md#from-hale-024-or-older); tried from 0.2.3). The website is at
 https://halelinux.github.io: GitHub keeps `hale.memocpp.com` with the old repository until the owner verifies the domain for `HaleLinux`.
 *Delete this when the domain is back and nobody has 0.2.4 or older any more.*
+
+## The three desktops, new in 1.0.0
+
+*Tan* (Hale's own, the default), *Ada* (for people from a Mac) and *Pano* (from Windows), beside the first desktop, *Ufuk* / *Horizon*. A
+style is a field of the design: chapters 5, 6 and 7 of `CONTRACTS.md` in `core`. **Somebody without the field has `line`, which is Ufuk**, so
+an update never changes a desktop; a notice offers the new ones once.
+
+What to know before working on it:
+
+* `native/` in `desktop` is compiled inside the image build: the window frame and *Settings*. `systemsettings` is a link to `hale-settings`.
+* Tried in virtual machines only: new installations of all three, Secure Boot, BIOS, an encrypted disk, and the update from 0.2.5 with a
+  design of one's own. **No real computer has run it**: no real graphics card, Wi-Fi, Bluetooth, printer or second screen.
+* Changing a style takes about two seconds; for a moment in between, parts of the old and of the new desktop are on the screen.
+* The colours to choose from (*Renk seç*) belong to Ufuk, so choosing one leaves Tan, Ada or Pano. The page says so.
+* The login and the lock screen keep the first look on purpose: they never follow a design.
 
 ## Branches
 
@@ -130,7 +145,13 @@ The heaviest first. Each point ends with what has to be true before it is delete
    * A click opens a second Hale Center when one is open.
    *Done, one by one, with a test in `update_test.go`.*
 
-9. **`claude-subscription` in `hale`** has the documents for the next version. *Done when that is out and the branch is on `main`.*
+9. **Night or day does not go along with a theme.** Whoever chose *Gündüz* in Hale Center and then takes Tan, Ada or Pano, which say nothing about
+   it, gets back what the computer had before that choice, usually what was chosen in the installer. One more press puts it right. Seen in 1.0.0 on
+   30 December 2026. `take` in `design/internal/app/saved.go` drops `look` on purpose, so that a design with a look of its own, such as `kagit`,
+   leaves none behind (`TestTheWayToADesignDoesNotMatter`); the engine does not know whether the person or a design chose it. *Done when it
+   remembers that, both tests hold, and it is out.*
+10. **The green line in Hale Center** about the last action stays when a trial begins from outside, for example through Memo. *Done when it goes.*
+11. **`claude-subscription` in `hale`** has the documents for the next version. *Done when that is out and the branch is on `main`.*
 
 ## Only the owner can do
 

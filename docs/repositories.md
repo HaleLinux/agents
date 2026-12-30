@@ -7,9 +7,9 @@ in it, how it is built and checked and what to watch out for. After that: [where
 
 | Repository | What is in it | Languages | A tag reaches people |
 |---|---|---|---|
-| [brand](https://github.com/HaleLinux/brand) | the look in numbers (`tokens.json`), logo, icons, wallpapers, sounds | Go | yes |
+| [brand](https://github.com/HaleLinux/brand) | the look in numbers (`tokens.json`), logo, icons, wallpapers, font, sounds | Go | yes |
 | [core](https://github.com/HaleLinux/core) | `haled`, `hale-session`, `hale-firstboot`, `hale` and **`CONTRACTS.md`** | Go | yes |
-| [desktop](https://github.com/HaleLinux/desktop) | what is on the screen after the login | QML, Go | yes |
+| [desktop](https://github.com/HaleLinux/desktop) | what is on the screen after the login; in `native/` the window frame and *Settings* | QML, Go, C++ | yes |
 | [theme](https://github.com/HaleLinux/theme) | colour schemes, Plasma style, lock screen, defaults of KDE programs | Go, QML | yes |
 | [ui](https://github.com/HaleLinux/ui) | the toolkit `hale-ui`; login, approval and password window | Rust | yes |
 | [center](https://github.com/HaleLinux/center) | Hale Center | Rust | yes |
