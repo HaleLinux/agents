@@ -298,7 +298,8 @@ of the newest Hale comes by itself (`assets/version.js`).
 `go run . -docs FOLDER`. Look at `build/` in a browser, 390, 820 and 1440 pixels wide. The run:
 `gh run list -R HaleLinux/halelinux.github.io -L 3`. If it fails the old site stays; *Run workflow* under *Actions* tries again.
 
-**Its address is https://hale.memocpp.com**; `halelinux.github.io` leads there. The name stands in the DNS of the owner at Cloudflare, as a
+**Its address is https://hale.memocpp.com**; `halelinux.github.io` leads there. Since 30 December 2026 only the second one answers, see
+[HANDOFF.md](../HANDOFF.md#now). The name stands in the DNS of the owner at Cloudflare, as a
 `CNAME` to `halelinux.github.io` behind Cloudflare's proxy, and in this repository under *Settings, Pages, Custom domain*. Do not clear it
 there: anybody on GitHub could claim it then, and the old address would be the only one. What the proxy means:
 

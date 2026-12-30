@@ -16,8 +16,8 @@ A small system on a USB stick that puts Hale on a disk. It is needed once per co
 
 25 December 2026:
 
-* **The website offers the large medium of 0.2.3.** It was tried from its public address: with and without internet, in Turkish and English,
-  and through its pages with an old BIOS, with UEFI and with Secure Boot.
+* **The website offers the large medium of 0.2.5.** It was tried without internet: in Turkish with Secure Boot, and in English with an old BIOS.
+  Not tried with it: an installation with internet, through its pages, on an encrypted disk, and beside another system.
 * It lies in a storage of the owner, at `https://haledata.memocpp.com/`; the owner joined that name to it on 25 December. The storage also has
   an address of the kind `*.r2.dev`. **Do not hand that one out:** lines in Turkey cut it often (8 of 12 connections that morning).
   `hale.memocpp.com` is the website: do not use it for files.
@@ -25,7 +25,8 @@ A small system on a USB stick that puts Hale on a disk. It is needed once per co
   the installation: the page is there and fails at once. After the first login it works. Since then `build-iso.sh` and `iso.sh` refuse such
   a medium, and the installer promises only what its medium can do.
 * Media are made by hand, with [one command](#making-one); no workflow does it. That an old one still installs the newest Hale is tried before each release by the workflow
-  [*Try*](testing.md#on-github-try), with the large medium of 0.2.1.
+  [*Try*](testing.md#on-github-try), with the large medium of 0.2.5. Media up to 0.2.3 look at the former address in the registry, where
+  nothing is to be had any more: they install only what they carry.
 
 ## When a new one is needed
 
@@ -274,11 +275,11 @@ Only with the owner's word, and by the owner where keys are needed.
    goes into a git repository or a GitHub release.
 2. Fetch it from the public address and compare the sum, before anybody is told. Do not ask for the name before the file is there: Cloudflare
    remembers its 404 for some minutes.
-   `curl -fL -o check.iso https://haledata.memocpp.com/hale-0.2.3.iso && sha256sum check.iso`
+   `curl -fL -o check.iso https://haledata.memocpp.com/hale-0.2.5.iso && sha256sum check.iso`
 3. The website: `release.go` in the repository `halelinux.github.io`. All pages take it from there.
 
-       Version:  "0.2.3",                                      // shown until GitHub has named the newest one; Stage stays "beta" until the owner says otherwise
-       Download: "https://haledata.memocpp.com/hale-0.2.3.iso", // the button Download Hale appears as soon as this is not empty
+       Version:  "0.2.5",                                      // shown until GitHub has named the newest one; Stage stays "beta" until the owner says otherwise
+       Download: "https://haledata.memocpp.com/hale-0.2.5.iso", // the button Download Hale appears as soon as this is not empty
        Size:     words{"2,01 GB", "2.01 GB"},                  // Turkish and English; a GB is 1,000,000,000 bytes
        Sum:      "64 hexadecimal digits",
 
@@ -289,7 +290,7 @@ Only with the owner's word, and by the owner where keys are needed.
 5. Tag `iso` and `installer` at the commits that were used, so that this medium can be made again. These tags start nothing.
 
 Leave the file of the medium before in its place for a while: people are downloading it. How long, and where old media are kept for tests,
-is not decided. **That of 0.2.1 has to stay** as long as *Try* fetches it before every release: its address stands in
+is not decided. **That of 0.2.5 has to stay** as long as *Try* fetches it before every release: its address stands in
 `image/.github/workflows/try.yml`, as `MEDIUM`. When that name does not answer, the step asks the storage's own `*.r2.dev` address, so leave
 that one switched on. **Without the file no Hale comes out any more:** the trial fails twice, and the issue names the step *The medium*. When nobody has that medium any more, put the oldest one there that people still have; it counts from `main` at once.
 

@@ -30,7 +30,7 @@ The commands start in the folder in which all repositories lie side by side. Whe
 | `tooling` | `make check`, which only reads the scripts; then use the one you changed |
 | `installer` | pictures; `play.py` (3); then a **new medium** ([iso.md](iso.md)), because only that brings a changed installer, and an installation (5) |
 | `iso` | a new medium ([iso.md](iso.md)), an installation with `-offline`, with `-bios` and with `-secureboot` |
-| something that [old media](iso.md#what-must-not-change-in-the-image) rely on | `image/tests/media.sh` looks in every build for what can be seen in the finished system, and the release line installs it from the large medium of 0.2.1 before anybody has it. To see that before the tag: [a trial](releases.md#a-trial-with-the-tag-test). And an old small medium with `hale:test` as the [`source`](#other-images) of the plan |
+| something that [old media](iso.md#what-must-not-change-in-the-image) rely on | `image/tests/media.sh` looks in every build for what can be seen in the finished system, and the release line installs it from the large medium of 0.2.5 before anybody has it. To see that before the tag: [a trial](releases.md#a-trial-with-the-tag-test). And an old small medium with `hale:test` as the [`source`](#other-images) of the plan |
 | the website, documents in `hale` | `go test .` in the website's repository, with `hale` beside it: it finds broken links in both languages |
 
 ## The levels
@@ -218,7 +218,7 @@ Looked at the pictures of the page in both languages, day and night. Tried with 
 ## Example: an installation
 
 **The medium** is `~/.cache/hale/iso/hale-full.iso` (large, carries the system) or `hale.iso` there (small, fetches it). The website
-offers the large one of the newest medium; that of 0.2.1 lies at the address that `image/.github/workflows/try.yml` has as `MEDIUM`. Fetch
+offers the large one of the newest medium; the one for the trials lies at the address that `image/.github/workflows/try.yml` has as `MEDIUM`. Fetch
 them with `curl -fL -o`. A small one: ask the owner, or make one ([iso.md](iso.md)).
 
 **The plan** is what the pages of the installer would have asked:
@@ -318,7 +318,7 @@ The release line does this with every version before anybody has it, and with ev
     gh workflow run try.yml -R HaleLinux/image                       # the published version; with -f medium=https://… from another medium
     gh workflow run try.yml -R HaleLinux/image -f tag=test           # the last trial; -f tag=0.2.2 a certain version
 
-It takes 10 to 15 minutes on GitHub's machines, with the large medium of 0.2.1. Nobody else notices anything of it. Medium and computer look at
+It takes 10 to 15 minutes on GitHub's machines, with the large medium of 0.2.5. Nobody else notices anything of it. Medium and computer look at
 that tag, signature included. Each job leaves its pictures in an artifact `try-JOB` for 14 days:
 
 | Job | The medium installs | Then |

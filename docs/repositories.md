@@ -25,7 +25,7 @@ in it, how it is built and checked and what to watch out for. After that: [where
 | [installer](https://github.com/HaleLinux/installer) | `hale-install` and `hale-installer` | Rust | **no**: only on the medium |
 | [iso](https://github.com/HaleLinux/iso) | the live system of the medium | shell | **no**: only on the medium |
 | [hale](https://github.com/HaleLinux/hale) | documents for people, English and Turkish | Markdown | no: the website shows `main` |
-| [halelinux.github.io](https://github.com/HaleLinux/halelinux.github.io) | the website, https://hale.memocpp.com; in the lists below its paths begin with `website` | Go, HTML, CSS | no: `main` is public at once |
+| [halelinux.github.io](https://github.com/HaleLinux/halelinux.github.io) | the website, https://halelinux.github.io; in the lists below its paths begin with `website` | Go, HTML, CSS | no: `main` is public at once |
 | [agents](https://github.com/HaleLinux/agents) | this guide | Markdown | no: read on GitHub |
 
 **Why yes or no.** `image/release/versions.txt` has one line `name tag commit` for each "yes". When somebody starts *Clock*, the release line looks in
