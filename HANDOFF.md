@@ -22,7 +22,9 @@ and in the [releases](https://github.com/HaleLinux/image/releases).
 **Moved on 30 December 2026** from the organisation `Hale-Linux`, which GitHub shows to nobody outside any more, to `HaleLinux`, with all
 branches and tags, without release notes, issues and runs. **`ghcr.io/halelinux/hale` is still empty, so no computer gets an update.** Missing:
 the secrets in the environment `release` of `image`, and a first image as `45` by *Publish* (*Release* starts from a published one). Hale
-and media up to 0.2.3 look at `ghcr.io/hale-linux`. *Delete this when an image and a medium with the new address are out.*
+and media up to 0.2.3 look at `ghcr.io/hale-linux`. The website is at https://halelinux.github.io: GitHub keeps
+`hale.memocpp.com` with the old repository until the owner verifies the domain for `HaleLinux`. *Delete this when that is done, and an image
+and a medium with the new address are out.*
 
 ## Branches
 
