@@ -4,8 +4,8 @@ Memo is the assistant in Hale and a project of its own, with [its own repository
 in Go with a window in Flutter. It also runs on other systems and has users, releases and rules of its own. Hale takes a version of it, lays
 its own changes over it while building, and puts the result into the image.
 
-This page says how to work on that. Two things it does not repeat: the README of [memo-package](https://github.com/Hale-Linux/memo-package)
-(set-up, sign-in, engine, HTTP interface) and [CONTRACTS.md](https://github.com/Hale-Linux/core/blob/main/CONTRACTS.md), chapters 3
+This page says how to work on that. Two things it does not repeat: the README of [memo-package](https://github.com/HaleLinux/memo-package)
+(set-up, sign-in, engine, HTTP interface) and [CONTRACTS.md](https://github.com/HaleLinux/core/blob/main/CONTRACTS.md), chapters 3
 (`haled`), 4 (chats on the desktop), 5 and 6 (installer and first start), 7 (address and key).
 
 ## The rules
@@ -87,7 +87,7 @@ What must not change Memo on other systems depends on one of two questions, so t
 
 A new tag in Memo's repository is enough **as long as the patches fit**. The release line of `image`
 
-1. looks every ten minutes for a tag `vN.N.N` higher than the one in `image/release/versions.txt` (`release/newest.sh`),
+1. looks, when somebody starts *Clock*, for a tag `vN.N.N` higher than the one in `image/release/versions.txt` (`release/newest.sh`),
 2. fetches it with its whole history and applies `patches/*.patch`, without those for the tests, with `git am --3way` (`release/fetch.sh`).
    Lines that have moved are no problem. A real conflict ends it with code 3,
 3. builds `memo-package` with `MEMO_SRC` and runs its `make check`,
@@ -107,7 +107,7 @@ What waits is not tried again until one of the two has a newer tag, and everythi
 
 **Look ahead.** Whether the patches fit, without building anything and just as the line does it, also before Memo has its tag:
 
-    git clone https://github.com/Hale-Linux/image && cd image
+    git clone https://github.com/HaleLinux/image && cd image
     release/newest.sh release/versions.txt /tmp/next                      # prints "memo v5.3.0 v5.4.0 …" when the tag is there
     grep -E '^memo(-package)? ' /tmp/next > /tmp/memo.txt                 # before the tag: write "memo v5.4.0 COMMIT" into it by hand
     release/fetch.sh /tmp/memo.txt "$(mktemp -d)"; echo $?                # 0: they fit. 3: "does not fit: …" names the patch
@@ -177,12 +177,12 @@ the tray? The patches in the table exist for exactly these things, and a new pla
 
 ### 5. Build and test
 
-On a [build machine](https://github.com/Hale-Linux/hale/blob/main/docs/building.md#the-machine) that is thrown away afterwards, as root. The
+On a [build machine](https://github.com/HaleLinux/hale/blob/main/docs/building.md#the-machine) that is thrown away afterwards, as root. The
 machine fetches `memo-package` from GitHub, so push the commit first: **without a tag**, then it reaches nobody, and on a branch until it is
 tested. This does what the release line does:
 
     mkdir -p /content && cd /content
-    git clone https://github.com/Hale-Linux/image && git clone -b BRANCH https://github.com/Hale-Linux/memo-package
+    git clone https://github.com/HaleLinux/image && git clone -b BRANCH https://github.com/HaleLinux/memo-package
     { grep '^tooling ' image/release/versions.txt
       echo "memo-package - $(git -C memo-package rev-parse HEAD)"
       echo "memo $(cat memo-package/patches/BASE)"; } > list
@@ -204,7 +204,7 @@ Then Memo's own tests. The release line does not run them, so this is the only t
 
 At last, whether Memo asks only for what `haled` knows. The line does not look at that either:
 
-    git clone https://github.com/Hale-Linux/core /content/src/core && cd /content/src/core
+    git clone https://github.com/HaleLinux/core /content/src/core && cd /content/src/core
     MEMO_SOURCE=/content/src/memo go test -count=1 -v -run TestMemoSourceAgrees ./internal/action       # has to say PASS, not SKIP
 
 ### 6. Hand it in

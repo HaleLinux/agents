@@ -2,22 +2,27 @@
 
 Where the project stands, for whoever takes it up next. **Whoever changes the state updates this page in the same sitting**: correct what is
 no longer true, do not add a diary. What belongs here and what does not: [Keeping this page](#keeping-this-page). History is in the commits
-and in the [releases](https://github.com/Hale-Linux/image/releases).
+and in the [releases](https://github.com/HaleLinux/image/releases).
 
-*Last change: 27 December 2026*
+*Last change: 30 December 2026*
 
 ## Now
 
 | | |
 |---|---|
-| Version | **0.2.3 beta**, out since 25 December 2026, made of [versions.txt](https://github.com/Hale-Linux/image/blob/main/release/versions.txt) |
-| Channel | `ghcr.io/hale-linux/hale:45` for every computer; `hale:test` for nobody, the last trial |
-| How it gets out | through the release line in `image`; its clock runs, so **a tag is a release**. 0.2.3 is the first that was tried by the line before anybody had it |
+| Version | **0.2.3 beta**, out since 25 December 2026, made of [versions.txt](https://github.com/HaleLinux/image/blob/main/release/versions.txt) |
+| Channel | `ghcr.io/halelinux/hale:45` for every computer; `hale:test` for nobody, the last trial |
+| How it gets out | through the release line in `image`; nothing in it runs by a timer: **a tag becomes a release when somebody starts *Clock***. 0.2.3 is the first that was tried by the line before anybody had it |
 | Base | Fedora bootc 45, Plasma 6.8 |
 | Memo | 5.3.1 |
 | Tags | every repository but `agents` and the website has version tags, the first is `v0.2.1`; tags such as `0.2` in `image` are the numbers of Hale itself |
-| Waiting for a tag | `release/newest.sh --main release/versions.txt` in a clone of `image` lists it. `memo-package`: the changes fitted to Memo 5.3.2, and Claude subscriptions without Claude Code. **Memo 5.3.2 waits for this tag** ([issue 4](https://github.com/Hale-Linux/image/issues/4)) |
+| Waiting for a tag | `release/newest.sh --main release/versions.txt` in a clone of `image` lists it. `memo-package`: the changes fitted to Memo 5.3.2, and Claude subscriptions without Claude Code. **Memo 5.3.2 waits for this tag** |
 | Medium | the large one of **0.2.3** is on the [website](https://hale.memocpp.com/#get). That of 0.2.1 stays in the storage, because [every release is tried with it](docs/iso.md#6-give-it-to-people) |
+
+**Moved on 30 December 2026** from the organisation `Hale-Linux`, which GitHub shows to nobody outside any more, to `HaleLinux`, with all
+branches and tags, without release notes, issues and runs. **`ghcr.io/halelinux/hale` is still empty, so no computer gets an update.** Missing:
+the secrets in the environment `release` of `image`, and a first image as `45` by *Publish* (*Release* starts from a published one). Hale
+and media up to 0.2.3 look at `ghcr.io/hale-linux`. *Delete this when an image and a medium with the new address are out.*
 
 ## Branches
 

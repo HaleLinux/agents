@@ -45,7 +45,7 @@ program or the test. Do not just start the check again.
 
 ## The scripts of the build machine
 
-They are in `tooling/colab` and expect the folders of [building](https://github.com/Hale-Linux/hale/blob/main/docs/building.md).
+They are in `tooling/colab` and expect the folders of [building](https://github.com/HaleLinux/hale/blob/main/docs/building.md).
 
 | Script | What it says | Cause and way out |
 |---|---|---|
@@ -77,26 +77,24 @@ They are in `tooling/colab` and expect the folders of [building](https://github.
 
 ## A tag, but no update
 
-*Clock* looks every ten minutes, and *Release* needs less than an hour:
-[from the tag to the registry](releases.md#from-the-tag-to-the-registry). Go through this list when nothing has begun after 20 minutes.
+*Clock* looks only when somebody starts it, and *Release* needs less than an hour:
+[from the tag to the registry](releases.md#from-the-tag-to-the-registry). Go through this list when *Clock* was started and nothing has begun.
 
-1. **Is it a release tag?** `git ls-remote --tags https://github.com/Hale-Linux/NAME` has to show `vN.N.N`. `v0.3` and `v0.3.0-test` do not
+1. **Is it a release tag?** `git ls-remote --tags https://github.com/HaleLinux/NAME` has to show `vN.N.N`. `v0.3` and `v0.3.0-test` do not
    count.
 2. **Is it newer?** It is compared with the line in `release/versions.txt` of `image`, as numbers. A tag that was moved to another commit is
    ignored: never move one, set the next number.
 3. **Does the repository belong to the image?** Only those in `release/versions.txt` do. `installer` and `iso` reach people with a new medium
    ([iso.md](iso.md)); `hale`, `agents` and the website are not part of it.
-4. **Does a run work already?** `gh run list -R Hale-Linux/image -w release.yml -L 5`. The clock starts nothing beside it, also not beside a
+4. **Does a run work already?** `gh run list -R HaleLinux/image -w release.yml -L 5`. The clock starts nothing beside it, also not beside a
    trial. The look after its end takes the tag.
-5. **Does an issue hold it up?** `gh issue list -R Hale-Linux/image`: [what each one means](releases.md#when-a-run-fails).
-6. **Does the clock run?** `gh run list -R Hale-Linux/image -w clock.yml -L 3` has to show one that waits, and before it a green one that is
-   not older than about 15 minutes. `gh run view RUN -R Hale-Linux/image --log` tells what it saw: a line for each new tag, `nothing is new`,
+5. **Does an issue hold it up?** `gh issue list -R HaleLinux/image`: [what each one means](releases.md#when-a-run-fails).
+6. **Did somebody start the clock?** `gh run list -R HaleLinux/image -w clock.yml -L 3` has to show a green one that is
+   younger than the tag. `gh run view RUN -R HaleLinux/image --log` tells what it saw: a line for each new tag, `nothing is new`,
    `the release line is running` or `these versions failed before, …`.
-   * None waits: `gh workflow run clock.yml -R Hale-Linux/image` winds it up. That alone sends out every tag that waits, so it takes the
-     owner's word.
-   * `a person holds everything back`, or `disabled_manually` in `gh workflow list -R Hale-Linux/image --all`: somebody
-     [holds the line](releases.md#hold-the-line). Find out why, and ask the owner before you switch it on.
-7. **Is it published already?** `gh release list -R Hale-Linux/image`. Then look at [the computer](#updates-on-a-computer).
+   There is none: `gh workflow run clock.yml -R HaleLinux/image` looks once. That sends out every tag that waits, so it takes the owner's
+   word.
+7. **Is it published already?** `gh release list -R HaleLinux/image`. Then look at [the computer](#updates-on-a-computer).
 
 All is well and it still does not run: [start it by hand](releases.md#start-the-line-now), with the owner's word.
 
@@ -107,7 +105,7 @@ All is well and it still does not run: [start it by hand](releases.md#start-the-
 
 The commands that show a run, the step that failed and what it said: [Watching it](releases.md#watching-it). A trial has had its second try in
 the same run. After any other failure a run for `45` is started once more by itself; look at the second one,
-`gh run list -R Hale-Linux/image -w release.yml` has both. The artifact `logs-update` holds the logs of the update from the published Hale,
+`gh run list -R HaleLinux/image -w release.yml` has both. The artifact `logs-update` holds the logs of the update from the published Hale,
 `try-NAME` and `try-NAME-again` (14 days) the pictures and the journal of the trials. The artifact `logs` (7 days) holds
 `toolchain-*.log`, `part-NAME.log`, `packages.log`, `initramfs.log` and those of *Start it*, as far as the run came; `next` (3 days) says
 what was to be built, in `versions.txt`, `changed.txt` and `number`; the finished image `oci` (1 day) exists only when the job `build`
@@ -115,7 +113,7 @@ passed.
 
 | Failed step | Read | What it says, and the way out |
 |---|---|---|
-| job `look` | the step | `the tag is 45 or test`, `what has no tag never reaches 45`: started by hand with the wrong words. Otherwise GitHub did not answer; there is no issue, and the clock tries again |
+| job `look` | the step | `the tag is 45 or test`, `what has no tag never reaches 45`: started by hand with the wrong words. Otherwise GitHub did not answer; there is no issue, and the next *Clock* tries again |
 | *Tests of NAME* | the step | `make check` of that repository on Ubuntu, as root: [its messages](#make-check). Repair it there, new tag. A tool is missing: `release/check.sh` on `main` installs them |
 | *Make room* | the step | GitHub's machine has another layout than before: adapt `release.yml` on `main`, close the issue |
 | *Fetch the sources* | the step | `Memo v5.4.0 does not fit Hale's changes v0.2.1; …`, when nothing else was new: [fit the patches](memo.md#fit-the-patches-to-a-new-memo) |
@@ -140,7 +138,7 @@ as in [releases.md](releases.md#a-trial-with-the-tag-test). Never take a check o
 `main=true`. That `make check` passes says nothing about *Parts*, which is `make build` and `make install` as root on Ubuntu 24.04. To repeat
 this step alone, on a [build machine](iso.md#1-a-machine-and-the-sources):
 
-    cd /content && git clone https://github.com/Hale-Linux/image line
+    cd /content && git clone https://github.com/HaleLinux/image line
     bash line/release/newest.sh line/release/versions.txt list         # what the run had; after a trial of main: newest.sh --main …
     sed -i 's/^NAME .*/NAME - COMMIT/' list                            # your repair: pushed, all 40 digits
     bash line/release/fetch.sh list /content/src && cd /content/src
@@ -182,7 +180,7 @@ It passed when it says `published sha256:… with 1 signature(s)`. The number gr
 
 **A computer refuses an image.** Its message is *The signature of the file could not be verified* or *Hale’s signature could not be
 verified*. That is the rule at work. Compare the digest that is out
-(`skopeo inspect --format '{{.Digest}}' docker://ghcr.io/hale-linux/hale:45`) with the one in the log of the last run of *Publish* or
+(`skopeo inspect --format '{{.Digest}}' docker://ghcr.io/halelinux/hale:45`) with the one in the log of the last run of *Publish* or
 *Release*. An image that nobody of us published is an emergency: tell the owner at once. Never answer with an exception in
 `/usr/share/containers/policy.json` or `/etc/containers/policy.json`.
 
@@ -239,7 +237,7 @@ After each failure a second sentence says what the disk looks like now: *Nothing
 working system on it yet*, or *Your other system was not touched and the free space is free again*.
 
 **No disk is shown**, or **the medium stays dark**:
-[Questions and troubles](https://github.com/Hale-Linux/hale/blob/main/docs/faq.md#troubles).
+[Questions and troubles](https://github.com/HaleLinux/hale/blob/main/docs/faq.md#troubles).
 
 **An app from the installer is missing after the first start.** `hale-apps.service` fetches it, and tries again five minutes after each
 failure: `journalctl -b -u hale-apps`.
@@ -257,7 +255,7 @@ How an update comes by itself: [system.md](system.md#how-an-update-happens). Loo
 | `journalctl -b -u hale-update` | what it did, or `not now: …` and the reason, also in the words of `bootc` |
 | `hale log` | what was tried, with the sentence that the person saw |
 | `sudo bootc status` | which version runs, which one waits for the restart, which one was before |
-| `gh release list -R Hale-Linux/image` | whether there is a newer version at all; if not: [a tag, but no update](#a-tag-but-no-update) |
+| `gh release list -R HaleLinux/image` | whether there is a newer version at all; if not: [a tag, but no update](#a-tag-but-no-update) |
 
 | What is seen | Cause and way out |
 |---|---|
@@ -344,7 +342,7 @@ while the ring is there, and on again: after a start that was cut off the menu c
 nothing is wrong. Hale starts by itself after a few seconds. 0.2.3 no longer says it.
 
 **This computer, or everybody?** The pictures of the last trial show the desktop in a virtual machine:
-`gh run list -R Hale-Linux/image -w release.yml -L 3`, then `gh run download RUN -R Hale-Linux/image -n try-update -D shots`. When all is well
+`gh run list -R HaleLinux/image -w release.yml -L 3`, then `gh run download RUN -R HaleLinux/image -n try-update -D shots`. When all is well
 there, look first at what a virtual machine does not have, above all a real graphics card with Fedora's newest kernel and Mesa, and at the
 person's own settings. Tell the owner in both cases.
 
@@ -408,7 +406,7 @@ What to do for everybody else when a bad version is out: [releases.md](releases.
 
 An issue is public. No names, addresses, keys or chats with Memo. It belongs into the repository of the part, or into `hale` when that is not
 clear. A hole in the security never goes into an issue:
-[SECURITY.md](https://github.com/Hale-Linux/hale/blob/main/SECURITY.md#reporting-a-problem).
+[SECURITY.md](https://github.com/HaleLinux/hale/blob/main/SECURITY.md#reporting-a-problem).
 
 ## Things that cost us time
 

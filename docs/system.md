@@ -1,7 +1,7 @@
 # How Hale works
 
 Read this before you change a piece: what the parts are, how they meet, and what happens on a computer that is in use. The exact interfaces
-are in [CONTRACTS.md](https://github.com/Hale-Linux/core/blob/main/CONTRACTS.md) of `core`, called *the contract* here. Which repository
+are in [CONTRACTS.md](https://github.com/HaleLinux/core/blob/main/CONTRACTS.md) of `core`, called *the contract* here. Which repository
 holds what: [repositories.md](repositories.md). How a version goes out: [releases.md](releases.md).
 
 [One image](#one-image) · [How an update happens](#how-an-update-happens) ·
@@ -25,7 +25,7 @@ defaults and Memo are in it. No package is updated alone: a computer downloads t
   + image/packages/*.txt             packages taken away and added
   + the parts, one over the other    brand core desktop ui theme boot terminal center guard memo-package design apps
   + image/rootfs, image/build/*.sh   Hale's settings of the system, what is switched on, signature rule, initramfs
-  = ghcr.io/hale-linux/hale:45       signed; the channel that every computer follows
+  = ghcr.io/halelinux/hale:45       signed; the channel that every computer follows
 ```
 
 * A **part** is a repository named in `image/parts.txt`, in the order in which they are laid over each other. What counts is what its
@@ -69,7 +69,7 @@ Not in the image:
   nothing by itself** while the connection costs by the byte (metered, says NetworkManager), or while the battery is discharging and below
   50 %; 0.2 and 0.2.1 do not even look then. If the server does not answer, the next round tries again.
 * **No approval is asked for this, in no mode.** Root asks, and nobody is there to answer (`decide` in `core/internal/engine/job.go`). What
-  protects the computer is the signature: `/usr/share/containers/policy.json` refuses everything from `ghcr.io/hale-linux` that was not
+  protects the computer is the signature: `/usr/share/containers/policy.json` refuses everything from `ghcr.io/halelinux` that was not
   signed with the key of `/usr/share/pki/containers/hale.pub`.
 * What was not built after the present version is never installed by itself, and neither is what somebody took back or went back from.
 * **The person is told once for each version** by `hale-session` in the name of Hale Center, "The system update is ready", also at the login
@@ -336,7 +336,7 @@ make something work ([AGENTS.md](../AGENTS.md#security-never-weaken-these)).
 * **The approval screen** is outside the desktop and takes real keys only; the person's programs cannot make any (`71-hale-seat.rules`).
 * **Other assistants**, such as Claude or Codex, that answer in Memo's chats run in `bubblewrap` with Landlock. They see `/usr`, `/etc`, a
   home of their own and what the person gave them, not the other files, `/run`, `/var` or the buses. Where that is not possible they are not
-  started. More in the README of [memo-package](https://github.com/Hale-Linux/memo-package).
+  started. More in the README of [memo-package](https://github.com/HaleLinux/memo-package).
 * **A key** stands before Memo's own door: `$XDG_RUNTIME_DIR/memo/token`, new at every start.
 * **A smaller share** (`memo.slice`): last for processor and disk, slowed down from 60 % of the memory on, early to go when it runs out.
 * **`hale-guard`** sees inside the kernel what Memo and its children do, and compares it with a list: disks, `/boot`, accounts, Hale's own
@@ -344,7 +344,7 @@ make something work ([AGENTS.md](../AGENTS.md#security-never-weaken-these)).
 
 **The guard only watches, unless somebody says otherwise.** `/usr/share/hale/guard.json` has the mode `watch`: it writes down and refuses
 nothing. `{ "mode": "enforce" }` in `/etc/hale/guard.json` refuses. It cannot see what other programs do at Memo's request, such as
-`systemd-run --user`. The list and its limits are in the README of [guard](https://github.com/Hale-Linux/guard).
+`systemd-run --user`. The list and its limits are in the README of [guard](https://github.com/HaleLinux/guard).
 
 ## How the look is made
 
@@ -368,7 +368,7 @@ nothing. `{ "mode": "enforce" }` in `/etc/hale/guard.json` refuses. It cannot se
 * **A design** is what a person asked for, such as a strip on top and other colours. `hale-design` works out the finished values, corrects
   colours that could not be read, notes what was there before, and can take every change back. Memo reaches it through `haled`, Hale Center
   directly. Rules and protected parts: chapter 8 of the contract. Files and commands: the README of
-  [design](https://github.com/Hale-Linux/design).
+  [design](https://github.com/HaleLinux/design).
 
 | Who | Night and day from | A person's design from |
 |---|---|---|

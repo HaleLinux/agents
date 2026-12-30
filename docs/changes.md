@@ -14,14 +14,14 @@ belongs to: [repositories.md](repositories.md#where-does-it-belong). What to ask
 ## How every recipe begins and ends
 
 1. All repositories lie beside each other in one folder ([how](../AGENTS.md#the-first-ten-minutes)): tests compare with their neighbours,
-   and most leave that out without a word when one is missing. Paths here begin with the repository; `website` is `hale-linux.github.io`,
+   and most leave that out without a word when one is missing. Paths here begin with the repository; `website` is `halelinux.github.io`,
    and a document of `hale` always means both languages: the Turkish one is below `tr/`.
 2. Make the change, run `make check` in every repository you touched, and **look at the result**: Turkish and English, night and day, a
    small and a large screen. Without a Makefile: `bash tests/release.sh` in `image`, `tests/iso.sh FILE.iso` in `iso` for a finished
    medium, `go test .` in the website, also for `hale`. Where the pictures are and what else to test:
    [testing.md](testing.md#which-test-for-which-change). When something fails: [troubles.md](troubles.md).
 3. Commit and push. That reaches nobody, with three exceptions: a push to the website is public at once, the website takes over the
-   documents of `hale` within six hours, and `image` uses its workflows and `release/` from `main`. So what `hale` and the website say about
+   documents of `hale` with its next run, and `image` uses its workflows and `release/` from `main`. So what `hale` and the website say about
    a change waits on a branch there and goes to `main` when the version is out: people must not read about something that their computer
    does not have. Name this branch in the report and in HANDOFF.md.
 4. **Tag** at the end of a recipe names the repositories whose new tags bring the change to people. A tag is a release and needs the
@@ -289,17 +289,17 @@ once in `apps`, as `"com.google.Chrome": {"name": "Chrome"}`:
 
 ## Change the website
 
-Repository `hale-linux.github.io`. **A push to `main` is public about a minute later**, without a tag. Sentences and questions of the front
+Repository `halelinux.github.io`. **A push to `main` is public about a minute later**, without a tag. Sentences and questions of the front
 page are in `content.go`; the pages in `templates/` (`home.html`, `document.html`, `lost.html`, and `parts.html` with head and foot); looks
 in `assets/site.css` and `assets/home.css`; version, address, size and sum of the medium in `release.go`, only with the owner. The number
 of the newest Hale comes by itself (`assets/version.js`).
 
 `go test .` follows every link and heading, `go run .` writes `build/`. Both want `../hale`; elsewhere `HALE_DOCS=FOLDER go test .` and
 `go run . -docs FOLDER`. Look at `build/` in a browser, 390, 820 and 1440 pixels wide. The run:
-`gh run list -R Hale-Linux/hale-linux.github.io -L 3`. If it fails the old site stays; *Run workflow* under *Actions* tries again.
+`gh run list -R HaleLinux/halelinux.github.io -L 3`. If it fails the old site stays; *Run workflow* under *Actions* tries again.
 
-**Its address is https://hale.memocpp.com**; `hale-linux.github.io` leads there. The name stands in the DNS of the owner at Cloudflare, as a
-`CNAME` to `hale-linux.github.io` behind Cloudflare's proxy, and in this repository under *Settings, Pages, Custom domain*. Do not clear it
+**Its address is https://hale.memocpp.com**; `halelinux.github.io` leads there. The name stands in the DNS of the owner at Cloudflare, as a
+`CNAME` to `halelinux.github.io` behind Cloudflare's proxy, and in this repository under *Settings, Pages, Custom domain*. Do not clear it
 there: anybody on GitHub could claim it then, and the old address would be the only one. What the proxy means:
 
 * Cloudflare gives the certificate. GitHub gets none of its own, so *Enforce HTTPS* stays off, and the old address leads to `http://`. The
@@ -311,7 +311,7 @@ there: anybody on GitHub could claim it then, and the old address would be the o
 
 They are for people who use Hale, in `hale`: English in the root and in `docs/`, Turkish below `tr/` with the same names. Change both, and
 say only what is true for the published version; the rest [waits on a branch](#how-every-recipe-begins-and-ends). There is no tag. The
-website takes them over within six hours, or at once with *Run workflow* there.
+website takes them over with *Run workflow* there, or with its next push.
 
 * The first lines lead to the other language: `*[Türkçe](../tr/docs/updates.md) · [Overview](../README.md)*`.
 * A new one: both languages, the tables in both READMEs, and a line in `documents` in the website's `main.go`, such as

@@ -1,34 +1,34 @@
 # Repositories
 
-Hale is 19 repositories of [Hale-Linux](https://github.com/Hale-Linux), and Memo, a project of its own. This file says for each one what is
+Hale is 19 repositories of [HaleLinux](https://github.com/HaleLinux), and Memo, a project of its own. This file says for each one what is
 in it, how it is built and checked and what to watch out for. After that: [where a wish belongs](#where-does-it-belong) and
 [what has to follow a change](#what-depends-on-what). How the parts work together on a computer is in [system.md](system.md). What a
 *part*, the *medium* and the *release line* are: [AGENTS.md](../AGENTS.md#words).
 
 | Repository | What is in it | Languages | A tag reaches people |
 |---|---|---|---|
-| [brand](https://github.com/Hale-Linux/brand) | the look in numbers (`tokens.json`), logo, icons, wallpapers, sounds | Go | yes |
-| [core](https://github.com/Hale-Linux/core) | `haled`, `hale-session`, `hale-firstboot`, `hale` and **`CONTRACTS.md`** | Go | yes |
-| [desktop](https://github.com/Hale-Linux/desktop) | what is on the screen after the login | QML, Go | yes |
-| [theme](https://github.com/Hale-Linux/theme) | colour schemes, Plasma style, lock screen, defaults of KDE programs | Go, QML | yes |
-| [ui](https://github.com/Hale-Linux/ui) | the toolkit `hale-ui`; login, approval and password window | Rust | yes |
-| [center](https://github.com/Hale-Linux/center) | Hale Center | Rust | yes |
-| [apps](https://github.com/Hale-Linux/apps) | Send, Free Up Space, Backup, First Steps | Rust | yes |
-| [design](https://github.com/Hale-Linux/design) | `hale-design` and the ready designs | Go | yes |
-| [terminal](https://github.com/Hale-Linux/terminal) | Alacritty, fish, how sudo asks | Go, fish, shell | yes |
-| [boot](https://github.com/Hale-Linux/boot) | boot screen and boot menu | Go, shell, GRUB and Plymouth scripts | yes |
-| [guard](https://github.com/Hale-Linux/guard) | the watch inside the kernel | Go, C (eBPF) | yes |
-| [memo-package](https://github.com/Hale-Linux/memo-package) | Memo for Hale: build, patches, units, updater | shell, Go, patches | yes |
+| [brand](https://github.com/HaleLinux/brand) | the look in numbers (`tokens.json`), logo, icons, wallpapers, sounds | Go | yes |
+| [core](https://github.com/HaleLinux/core) | `haled`, `hale-session`, `hale-firstboot`, `hale` and **`CONTRACTS.md`** | Go | yes |
+| [desktop](https://github.com/HaleLinux/desktop) | what is on the screen after the login | QML, Go | yes |
+| [theme](https://github.com/HaleLinux/theme) | colour schemes, Plasma style, lock screen, defaults of KDE programs | Go, QML | yes |
+| [ui](https://github.com/HaleLinux/ui) | the toolkit `hale-ui`; login, approval and password window | Rust | yes |
+| [center](https://github.com/HaleLinux/center) | Hale Center | Rust | yes |
+| [apps](https://github.com/HaleLinux/apps) | Send, Free Up Space, Backup, First Steps | Rust | yes |
+| [design](https://github.com/HaleLinux/design) | `hale-design` and the ready designs | Go | yes |
+| [terminal](https://github.com/HaleLinux/terminal) | Alacritty, fish, how sudo asks | Go, fish, shell | yes |
+| [boot](https://github.com/HaleLinux/boot) | boot screen and boot menu | Go, shell, GRUB and Plymouth scripts | yes |
+| [guard](https://github.com/HaleLinux/guard) | the watch inside the kernel | Go, C (eBPF) | yes |
+| [memo-package](https://github.com/HaleLinux/memo-package) | Memo for Hale: build, patches, units, updater | shell, Go, patches | yes |
 | [Memo](https://github.com/BugraAkdemir/memo) | the assistant itself | Go, Flutter | yes |
-| [image](https://github.com/Hale-Linux/image) | recipe of the system, its signature, **the release line** | shell | yes |
-| [tooling](https://github.com/Hale-Linux/tooling) | build scripts, `hale-vm`, tests of whole systems | shell, Go, Python, C | yes |
-| [installer](https://github.com/Hale-Linux/installer) | `hale-install` and `hale-installer` | Rust | **no**: only on the medium |
-| [iso](https://github.com/Hale-Linux/iso) | the live system of the medium | shell | **no**: only on the medium |
-| [hale](https://github.com/Hale-Linux/hale) | documents for people, English and Turkish | Markdown | no: the website shows `main` |
-| [hale-linux.github.io](https://github.com/Hale-Linux/hale-linux.github.io) | the website, https://hale.memocpp.com; in the lists below its paths begin with `website` | Go, HTML, CSS | no: `main` is public at once |
-| [agents](https://github.com/Hale-Linux/agents) | this guide | Markdown | no: read on GitHub |
+| [image](https://github.com/HaleLinux/image) | recipe of the system, its signature, **the release line** | shell | yes |
+| [tooling](https://github.com/HaleLinux/tooling) | build scripts, `hale-vm`, tests of whole systems | shell, Go, Python, C | yes |
+| [installer](https://github.com/HaleLinux/installer) | `hale-install` and `hale-installer` | Rust | **no**: only on the medium |
+| [iso](https://github.com/HaleLinux/iso) | the live system of the medium | shell | **no**: only on the medium |
+| [hale](https://github.com/HaleLinux/hale) | documents for people, English and Turkish | Markdown | no: the website shows `main` |
+| [halelinux.github.io](https://github.com/HaleLinux/halelinux.github.io) | the website, https://hale.memocpp.com; in the lists below its paths begin with `website` | Go, HTML, CSS | no: `main` is public at once |
+| [agents](https://github.com/HaleLinux/agents) | this guide | Markdown | no: read on GitHub |
 
-**Why yes or no.** `image/release/versions.txt` has one line `name tag commit` for each "yes". Every ten minutes the release line looks in
+**Why yes or no.** `image/release/versions.txt` has one line `name tag commit` for each "yes". When somebody starts *Clock*, the release line looks in
 exactly these repositories for a newer tag `vN.N.N` ([releases.md](releases.md)). A tag in a repository without a line starts nothing.
 
 - `installer` and `iso` exist on the medium only. It is made by hand and rarely ([iso.md](iso.md)); a tag there is a note, nothing more.
@@ -83,7 +83,7 @@ All repositories are expected beside each other in one folder, as [AGENTS.md](..
 
 `tooling/colab/toolchains.sh` installs the compilers and headers on a build machine, in the versions that it names (Go 1.27.5, Rust
 1.101.0); the tools of Qt and `dbus-daemon` are not in it. How to get such a machine:
-[building](https://github.com/Hale-Linux/hale/blob/main/docs/building.md).
+[building](https://github.com/HaleLinux/hale/blob/main/docs/building.md).
 
 ### An unpacked image
 
@@ -91,9 +91,9 @@ All repositories are expected beside each other in one folder, as [AGENTS.md](..
 `/content/ram/image` after `tooling/colab/build-image.sh`. Without building anything one takes the published image apart, as root because of
 the owners of the files. The first way is for a machine that is thrown away, the second needs skopeo, zstd, and igzip or pigz:
 
-    bash tooling/colab/setup.sh && bash tooling/colab/base.sh ghcr.io/hale-linux/hale:45 /content/hale     # TREE=/content/hale/tree
+    bash tooling/colab/setup.sh && bash tooling/colab/base.sh ghcr.io/halelinux/hale:45 /content/hale     # TREE=/content/hale/tree
 
-    skopeo copy --override-os linux --override-arch amd64 docker://ghcr.io/hale-linux/hale:45 dir:layers
+    skopeo copy --override-os linux --override-arch amd64 docker://ghcr.io/halelinux/hale:45 dir:layers
     python3 -I tooling/colab/unpack.py layers tree                                                         # TREE=$PWD/tree
 
 ## The repositories one by one
@@ -281,7 +281,7 @@ Only what is special. The targets above are not repeated.
 ### hale, website
 
 - **hale:** English in the root and `docs/`, Turkish below `tr/` with the same names. Change both. Only what is true today.
-- **website:** published on every push to `main`, every six hours, and with *Run workflow*. **A broken link in `hale` stops that**, so run
+- **website:** published on every push to `main` and with *Run workflow*. A push to `hale` alone does not publish it. **A broken link in `hale` stops that**, so run
   `go test .` in it after a change in `hale`, too. Its files, and how to look at it: [changes.md](changes.md#change-the-website).
 
 ## Where does it belong?
@@ -444,7 +444,7 @@ with the copy, `make check`, commit. In `boot` and `design` a test notices each 
 
 ### What installed computers rely on
 
-- **The channel** `ghcr.io/hale-linux/hale:45`. The name never changes, or computers get no more updates. The version of Fedora, also 45, is
+- **The channel** `ghcr.io/halelinux/hale:45`. The name never changes, or computers get no more updates. The version of Fedora, also 45, is
   another thing: [Move to a new Fedora](changes-system.md#move-to-a-new-fedora).
 - **The key** `image/signing/hale.pub`: never replace it. [Why](releases.md#the-signature).
 - **Names** of programs, units, D-Bus services, wallpapers and of the packages `org.halelinux.*` in `desktop` and `theme`. They stand in the

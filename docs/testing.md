@@ -139,16 +139,16 @@ need a message bus that `shot.sh` fetches when it runs for the first time, so be
 
 A whole image that reaches nobody, from what is on `main` in every repository, tagged or not:
 
-    gh workflow run release.yml -R Hale-Linux/image -f tag=test -f main=true
-    gh run list -R Hale-Linux/image -w release.yml -L 3
-    gh run watch RUN -R Hale-Linux/image --exit-status
+    gh workflow run release.yml -R HaleLinux/image -f tag=test -f main=true
+    gh run list -R HaleLinux/image -w release.yml -L 3
+    gh run watch RUN -R HaleLinux/image --exit-status
 
 * `-f anyway=true` in place of `main=true` takes the newest tags, with today's packages of Fedora. With neither only new tags are built, and
   when there is none the run is green and has built nothing.
-* What is only on another branch is built on a Colab machine: [building](https://github.com/Hale-Linux/hale/blob/main/docs/building.md).
+* What is only on another branch is built on a Colab machine: [building](https://github.com/HaleLinux/hale/blob/main/docs/building.md).
 * It runs `make check` of every repository that changed, builds everything, runs the tests of Memo and of the image, starts the image, lets
   the published Hale take it as an update, and uses it as a person does with [*Try*](#on-github-try). What passes is published as
-  `ghcr.io/hale-linux/hale:test`, signed like every release. The number inside is the one the next release would get.
+  `ghcr.io/halelinux/hale:test`, signed like every release. The number inside is the one the next release would get.
 * When it fails: [troubles.md](troubles.md#a-failed-release-run). More about trials: [releases.md](releases.md#a-trial-with-the-tag-test).
 
 Without publishing, on the build machine: `build-image.sh` runs `image/tests/image.sh` and bootc's own checks. They passed when it says
@@ -222,7 +222,7 @@ offers the large one of the newest medium; that of 0.2.1 lies at the address tha
 them with `curl -fL -o`. A small one: ask the owner, or make one ([iso.md](iso.md)).
 
 **The plan** is what the pages of the installer would have asked:
-[contract, chapter 5](https://github.com/Hale-Linux/core/blob/main/CONTRACTS.md#5-installer). Four are ready in `vm/plans`,
+[contract, chapter 5](https://github.com/HaleLinux/core/blob/main/CONTRACTS.md#5-installer). Four are ready in `vm/plans`,
 all with the person `deniz`, the password `hale1234` and no apps: `tr.json` and `en.json` take the whole disk, `locked.json` encrypts it, and
 `beside.json` takes the free space next to another system. Only `tr.json` sets Memo up, in the mode `free`. For another one make a copy
 outside of the repositories and change what you need:
@@ -315,8 +315,8 @@ the message about it has a button, as it does since 0.2.3, that is clicked; othe
 
 The release line does this with every version before anybody has it, and with every trial. By hand:
 
-    gh workflow run try.yml -R Hale-Linux/image                       # the published version; with -f medium=https://… from another medium
-    gh workflow run try.yml -R Hale-Linux/image -f tag=test           # the last trial; -f tag=0.2.2 a certain version
+    gh workflow run try.yml -R HaleLinux/image                       # the published version; with -f medium=https://… from another medium
+    gh workflow run try.yml -R HaleLinux/image -f tag=test           # the last trial; -f tag=0.2.2 a certain version
 
 It takes 10 to 15 minutes on GitHub's machines, with the large medium of 0.2.1. Nobody else notices anything of it. Medium and computer look at
 that tag, signature included. Each job leaves its pictures in an artifact `try-JOB` for 14 days:
@@ -335,7 +335,7 @@ While a medium carries the published version, `update` and `alone` have nothing 
 
 ### Other images
 
-**The signature rule.** `/usr/share/containers/policy.json` (made from `image/signing/policy.jq`) takes an image from `ghcr.io/hale-linux`
+**The signature rule.** `/usr/share/containers/policy.json` (made from `image/signing/policy.jq`) takes an image from `ghcr.io/halelinux`
 only with Hale's signature, whatever its tag. Every other address is taken without one. Three ways, and none weakens the rule:
 
 | | From | To | Signature | Good for |
@@ -344,29 +344,29 @@ only with Hale's signature, whatever its tag. Every other address is taken witho
 | B | an image on this computer | another one; `hale-registry` serves both under an address of its own | not checked | what was built and not published |
 | C | an older published version | the published version | checked | without a large medium that is old enough |
 
-**Not possible, and not to be made possible:** an unsigned image under `ghcr.io/hale-linux`; signing without the key; an exception or another
+**Not possible, and not to be made possible:** an unsigned image under `ghcr.io/halelinux`; signing without the key; an exception or another
 key in the rule. A test that passes only with a changed rule has tested nothing.
 
 **A** is the [example above](#example-an-update) with `-t test`: the large medium asks for that tag in place of `45`, and the installed
 computer follows it from its first start. Hale Center then finds the trial as it does for everybody:
 
     bash vm/test-install.sh -t test -i ~/.cache/hale/iso/hale-full.iso vm/plans/tr.json -offline
-    skopeo inspect docker://ghcr.io/hale-linux/hale:test | jq '.Labels["org.opencontainers.image.version"]'       # the number to wait for
+    skopeo inspect docker://ghcr.io/halelinux/hale:test | jq '.Labels["org.opencontainers.image.version"]'       # the number to wait for
 
 Go on as there, with that number. Without `-offline` the medium installs the trial at once, as it will for people when it is out.
 
 **B and C** take the small medium: only there the `image` of the plan counts. From `source` it is installed, and `target` is the address the
 machine follows afterwards. The new image has to be made after the old one, because Hale takes no older one by itself.
 
-* **B:** `source` is `docker://10.0.2.2:5000/hale-linux/hale:45`, `target` the same without `docker://`, `insecure` is `true`. The new image
+* **B:** `source` is `docker://10.0.2.2:5000/halelinux/hale:45`, `target` the same without `docker://`, `insecure` is `true`. The new image
   is `/content/out/oci` of a build machine, or the artifact `oci` of a run whose job `build` passed, kept for one day:
-  `gh run download RUN -R Hale-Linux/image -n oci -D ~/.cache/hale/oci-new`. The folder holds `index.json`. For the old one, in `tooling`:
+  `gh run download RUN -R HaleLinux/image -n oci -D ~/.cache/hale/oci-new`. The folder holds `index.json`. For the old one, in `tooling`:
 
-      skopeo copy docker://ghcr.io/hale-linux/hale:45 oci:$HOME/.cache/hale/oci-old:hale        # the published version, about 1.5 GB
-      build/hale-registry hale-linux/hale=$HOME/.cache/hale/oci-old                             # keeps running: go on in a second terminal
+      skopeo copy docker://ghcr.io/halelinux/hale:45 oci:$HOME/.cache/hale/oci-old:hale        # the published version, about 1.5 GB
+      build/hale-registry halelinux/hale=$HOME/.cache/hale/oci-old                             # keeps running: go on in a second terminal
 
-* **C:** `source` is `docker://ghcr.io/hale-linux/hale:0.2.2`, or for versions without such a name `…/hale@sha256:…`: the run that published
-  it has the digest in its log (`gh run view RUN -R Hale-Linux/image --log | grep 'published sha256'`). 0.2 is
+* **C:** `source` is `docker://ghcr.io/halelinux/hale:0.2.2`, or for versions without such a name `…/hale@sha256:…`: the run that published
+  it has the digest in its log (`gh run view RUN -R HaleLinux/image --log | grep 'published sha256'`). 0.2 is
   `sha256:6a91c67ca408434198e40ac4af697736e5b455f1b646d9f1d51c751d817d7a9a`, 0.2.1 is
   `sha256:29f67db45d3db157a49c69005fc6b2961390c26773741437d526768b411344da`.
 
@@ -374,12 +374,12 @@ The steps, in `tooling`. With the small medium they were not tried yet; they are
 
 1. The plan with its `image`, and the installation. Here it is the published version; for B and C take the values above:
 
-       jq '.image = {source: "docker://ghcr.io/hale-linux/hale:45", target: "ghcr.io/hale-linux/hale:45", insecure: false}' \
+       jq '.image = {source: "docker://ghcr.io/halelinux/hale:45", target: "ghcr.io/halelinux/hale:45", insecure: false}' \
            vm/plans/tr.json > ~/.cache/hale/plan.json
        bash vm/test-install.sh -n update ~/.cache/hale/plan.json; vm() { build/hale-vm -n update "$@"; }
 
 2. Only B: let this one machine fetch from here without TLS. The `insecure` of the plan counts only on the medium. Then end `hale-registry`
-   and start it with the new image **under the same name**: `build/hale-registry hale-linux/hale=$HOME/.cache/hale/oci-new`.
+   and start it with the new image **under the same name**: `build/hale-registry halelinux/hale=$HOME/.cache/hale/oci-new`.
 
        vm sh 'printf "[[registry]]\nlocation = \"10.0.2.2:5000\"\ninsecure = true\n" > /etc/containers/registries.conf.d/50-test.conf'
 
@@ -391,13 +391,13 @@ The steps, in `tooling`. With the small medium they were not tried yet; they are
    terminal; restart; look at the traces again.
 
 **The rule itself** goes by the name of an image, not by the place it is fetched from. After a change to `image/signing` or to the way
-updates are fetched, see that it still refuses. On a machine that follows `ghcr.io/hale-linux/hale:45`, let this name be fetched from here,
+updates are fetched, see that it still refuses. On a machine that follows `ghcr.io/halelinux/hale:45`, let this name be fetched from here,
 where `hale-registry` serves an image without a signature, such as the new one of B:
 
-    vm sh 'printf "[[registry]]\nprefix = \"ghcr.io/hale-linux\"\nlocation = \"10.0.2.2:5000/hale-linux\"\ninsecure = true\n" \
+    vm sh 'printf "[[registry]]\nprefix = \"ghcr.io/halelinux\"\nlocation = \"10.0.2.2:5000/halelinux\"\ninsecure = true\n" \
         > /etc/containers/registries.conf.d/50-test.conf; bootc upgrade'        # has to fail, and to speak of a signature
 
-Not tried in this form; an unsigned image and one signed by a stranger [were refused](https://github.com/Hale-Linux/hale/blob/main/docs/updates.md#signing).
+Not tried in this form; an unsigned image and one signed by a stranger [were refused](https://github.com/HaleLinux/hale/blob/main/docs/updates.md#signing).
 
 ## check-system.sh
 

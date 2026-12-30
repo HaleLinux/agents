@@ -204,7 +204,7 @@ go through step 4 below. What it changes in the settings that people have is car
 ([note 5](system.md#what-reaches-computers-that-already-have-hale)). To see that before, compare the Ids of both images:
 `diff <(cd OLD/usr/share/kconf_update && grep ^Id= *.upd) <(cd NEW/usr/share/kconf_update && grep ^Id= *.upd)`. **A new Fedora** is a project of its own, with the owner. Work on branches and build on Google Colab, because a
 trial on GitHub knows only `main` and tags. On that machine fetch the branches in the step
-[Prepare it](https://github.com/Hale-Linux/hale/blob/main/docs/building.md#1-prepare-it), with `git clone -b BRANCH …`, also of `tooling`,
+[Prepare it](https://github.com/HaleLinux/hale/blob/main/docs/building.md#1-prepare-it), with `git clone -b BRANCH …`, also of `tooling`,
 which names the base. How the image becomes an update on a test machine: [way B](testing.md#other-images).
 
 1. **Is it out?** `curl -s https://bodhi.fedoraproject.org/releases/F46 | jq -r '.state, .released_on, .eol'` has to say `current` and a
@@ -217,7 +217,7 @@ which names the base. How the image becomes an update on a test machine: [way B]
 
    In `tooling/colab/build-image.sh` the day changes along on which that Fedora came out; packages are sorted into layers by it.
    `HALE ?= 45` in `memo-package/Makefile` is something else: the oldest Hale that a new Memo works with.
-3. **The address `ghcr.io/hale-linux/hale:45` stays `45`** for as long as computers shall get updates. It is the name of the channel, not
+3. **The address `ghcr.io/halelinux/hale:45` stays `45`** for as long as computers shall get updates. It is the name of the channel, not
    the version of Fedora. So nothing else changes in the workflows, and nothing in `tooling/colab/{publish,release}-image.sh`, in the
    installer or on the medium.
 4. What depends on Plasma: `make check HALE_TREE=/path/to/image` in `theme` (settings that nobody reads any more), the scenes of `desktop`,
@@ -226,9 +226,9 @@ which names the base. How the image becomes an update on a test machine: [way B]
 5. A package to install that the new Fedora does not have stops the build; the end of `/content/jobs/packages.log` names it.
 6. Every level of [testing.md](testing.md#the-levels), above all the update from the published version, the way back, and the question for
    the disk password. Try the oldest medium, too: [iso.md](iso.md#what-must-not-change-in-the-image).
-- **Tag:** all that changed, together, while [the clock is held](releases.md#hold-the-line). `tooling` names the base
+- **Tag:** all that changed, together, before [*Clock* is started](releases.md#start-the-line-now). `tooling` names the base
   (`colab/prepare-base.sh`), `image` has the packages and `VERSION_ID`, and no test compares them: a look between two pushes could publish a
-  Hale that calls itself 46 and is made of 45. When all tags are pushed, let the clock go on, and see in the job `look` of the run that every
+  Hale that calls itself 46 and is made of 45. When all tags are pushed, start *Clock*, and see in the job `look` of the run that every
   one of them is in it.
 
 ## Add a repository to Hale

@@ -1,6 +1,6 @@
 # Working on Hale with AI agents
 
-Everything an AI agent, or a person new to the project, has to know before changing [Hale](https://github.com/Hale-Linux): how the system
+Everything an AI agent, or a person new to the project, has to know before changing [Hale](https://github.com/HaleLinux): how the system
 works, where a change belongs, how it is tested, and how it reaches the computers of people.
 
 Hale is a desktop Linux that is installed and updated as one image. It is made of 19 repositories and Memo, its assistant, which is a project
@@ -20,20 +20,20 @@ of its own.
 | [docs/memo.md](docs/memo.md) | anything about the assistant Memo |
 | [docs/troubles.md](docs/troubles.md) | something fails |
 
-Not here: what people read who use Hale ([hale](https://github.com/Hale-Linux/hale)), what the parts agreed on
-([CONTRACTS.md](https://github.com/Hale-Linux/core/blob/main/CONTRACTS.md)), and how one program is built and tested (the README of its
+Not here: what people read who use Hale ([hale](https://github.com/HaleLinux/hale)), what the parts agreed on
+([CONTRACTS.md](https://github.com/HaleLinux/core/blob/main/CONTRACTS.md)), and how one program is built and tested (the README of its
 repository).
 
 ## Giving a task to an agent
 
-Say: "First read AGENTS.md and HANDOFF.md in the repository `Hale-Linux/agents`, then begin." Add what shall be different for the person who
+Say: "First read AGENTS.md and HANDOFF.md in the repository `HaleLinux/agents`, then begin." Add what shall be different for the person who
 uses Hale; where that belongs, the agent finds here. Without the words "and release it" a change is made, tested and pushed, and then waits:
 no computer gets it.
 
 ## Türkçe özet
 
 Burası yapay zekâ yardımcılarının Hale üzerinde çalışırken uyacağı kılavuz. Bir yardımcıya iş verirken şunu söylemen yeter: "Önce
-`Hale-Linux/agents` deposundaki AGENTS.md ve HANDOFF.md dosyalarını oku, sonra işe başla."
+`HaleLinux/agents` deposundaki AGENTS.md ve HANDOFF.md dosyalarını oku, sonra işe başla."
 
 * **Yayımlama kararı senin.** Söylemezsen değişiklik yapılır, denenir ve hazır bekler, kimsenin bilgisayarına gitmez. İstiyorsan "ve
   yayımla" de.

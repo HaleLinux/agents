@@ -57,7 +57,7 @@ Everything else on them is the same. Both start from USB and CD, with UEFI, Secu
 
 1. It starts its own small system, with its own kernel, and shows the pages of the installer that was built into it.
 2. With internet the large one asks the registry while the person answers the pages (`hale-install newest`, at most 20 seconds). It compares
-   the digest and the time of `ghcr.io/hale-linux/hale:45` with the image it carries. A newer one is installed, and its own is the spare if
+   the digest and the time of `ghcr.io/halelinux/hale:45` with the image it carries. A newer one is installed, and its own is the spare if
    the download fails. The summary says which one it is: *The newer version from the internet* or *The version on this stick*. The small one
    has no image and always takes the one from the registry.
 3. It checks the signature with the key that is on the medium, before anything is written to the disk.
@@ -81,7 +81,7 @@ before 0.2). That is no error: the first update brings the rest.
 ## What must not change in the image
 
 Whoever changes one of these in `core`, `image`, `boot` or `memo-package` has to think of the media that are out there. The interface is in
-chapters 5 and 6 of [CONTRACTS.md](https://github.com/Hale-Linux/core/blob/main/CONTRACTS.md). The rule for all of them: **formats only
+chapters 5 and 6 of [CONTRACTS.md](https://github.com/HaleLinux/core/blob/main/CONTRACTS.md). The rule for all of them: **formats only
 grow.** New fields may come. Old ones keep their name, their type and their meaning, and where one is missing the first start has a sensible
 answer.
 
@@ -91,7 +91,7 @@ the boot loaders at their places, the keys in `kargs.d`, composefs, `custom.cfg`
 `setfiles`, `hale-boot-menu` and the setup of Memo as the installer calls them. When a line fails, repair the image and not the line. It
 cannot see the address, the time, the signature, the layers, the meaning of the fields in `firstboot.json`, or the end of Flathub's key.
 
-* **The address `ghcr.io/hale-linux/hale` and the tag `45`** are built into every installer. They stay for good, also with another Fedora.
+* **The address `ghcr.io/halelinux/hale` and the tag `45`** are built into every installer. They stay for good, also with another Fedora.
 * **The signing key, and the place of the signature.** An old medium refuses an image that is signed in another way:
   [the signature](releases.md#the-signature).
 * **The time in the image** (`created`). An image without it, or with an older one, is not taken as newer.
@@ -142,7 +142,7 @@ installer needs an answer for a program that only a newer image has.
 
 **In one go**, after [Before](#before) and on [a new machine](#1-a-machine-and-the-sources):
 
-    git clone https://github.com/Hale-Linux/tooling /content/tooling && bash /content/tooling/colab/medium.sh
+    git clone https://github.com/HaleLinux/tooling /content/tooling && bash /content/tooling/colab/medium.sh
 
 It makes both kinds out of the published Hale, with `installer` and `iso` from `main`. Those of 0.2.2 and 0.2.3 were made like this, in eight minutes.
 At the end it says twice `all checks passed`, and the sizes and sums. Then go on with [Try it](#5-try-it). Steps 1 to 4 are the same one by one,
@@ -174,9 +174,9 @@ it is there): `colab new -s NAME --high-mem`, `colab ssh -s NAME -- COMMAND`, an
 carried 2 GB in both directions.
 
     mkdir -p /content/src && cd /content
-    git clone https://github.com/Hale-Linux/image line
+    git clone https://github.com/HaleLinux/image line
     bash line/release/fetch.sh line/release/versions.txt /content/src          # all that the published Hale is made of
-    for name in iso installer; do git clone https://github.com/Hale-Linux/$name /content/src/$name; done
+    for name in iso installer; do git clone https://github.com/HaleLinux/$name /content/src/$name; done
 
 `ls /content/src` then shows 17 folders. When `fetch.sh` stops, its last line says at which repository or patch.
 
@@ -194,7 +194,7 @@ gets only what signing in needs; `parts.sh` puts that into `/content/parts/memo-
 
 **The published image**, as it is in the registry:
 
-    skopeo copy --preserve-digests docker://ghcr.io/hale-linux/hale:45 oci:/content/out/oci:hale
+    skopeo copy --preserve-digests docker://ghcr.io/halelinux/hale:45 oci:/content/out/oci:hale
     jq -r '.manifests[0].digest' /content/out/oci/index.json                   # the one that Sign and publish printed for this Hale
 
 The large medium then carries exactly what computers get, and it finds nothing newer until the next release.
@@ -275,7 +275,7 @@ Only with the owner's word, and by the owner where keys are needed.
 2. Fetch it from the public address and compare the sum, before anybody is told. Do not ask for the name before the file is there: Cloudflare
    remembers its 404 for some minutes.
    `curl -fL -o check.iso https://haledata.memocpp.com/hale-0.2.3.iso && sha256sum check.iso`
-3. The website: `release.go` in the repository `hale-linux.github.io`. All pages take it from there.
+3. The website: `release.go` in the repository `halelinux.github.io`. All pages take it from there.
 
        Version:  "0.2.3",                                      // shown until GitHub has named the newest one; Stage stays "beta" until the owner says otherwise
        Download: "https://haledata.memocpp.com/hale-0.2.3.iso", // the button Download Hale appears as soon as this is not empty
@@ -304,5 +304,5 @@ that one switched on. **Without the file no Hale comes out any more:** the trial
 
 The medium can work through a plan by itself, for tests and for many computers: `hale.auto=PLAN` as a boot argument, where `PLAN` is a path
 or an address, and `hale.auto.end=restart` or `poweroff`. The format is that of `plan.json`; without `image` the one of the medium is taken.
-More in the README of [installer](https://github.com/Hale-Linux/installer). Such a plan holds a password: never commit one with a real
+More in the README of [installer](https://github.com/HaleLinux/installer). Such a plan holds a password: never commit one with a real
 password.
